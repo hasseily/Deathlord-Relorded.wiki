@@ -24,3 +24,20 @@ If a pure thief, add 8 to the score.
 Simply adds STR and SIZ and sends that to the CMPRNG100 routine.
 
 So a troll with 21 STR and 21 SIZ will have a score of 42 and about 40% chance to smash a door.
+
+# Searching
+
+By far the most evil "feature" of Deathlord is that searching for hidden doors and traps does not always succeed. "Not always" is a misnomer for "good luck". So you think that having a thief in the party would help, no? Nope. Because Deathlord.
+
+In fact, search success is purely driven by **race**. Yes, race. The game does a RNG check against the below table, and succeeds when under this:
+
+* Human     0x58 (88)  --> 35%
+* Toshi     0x96 (150) --> 59%
+* Nintoshi  0x80 (128) --> 50%
+* Kobito    0xAF (175) --> 68%
+* Gnome     0xAF (175) --> 68%
+* Obake     0x64 (100) --> 39%
+* Troll     0x4B (75)  --> 29%
+* Ogre      0x4B (75)  --> 29%
+
+So get yourself a dwarf or a gnome, or use Deathlord Relorded where search always succeeds. Because anything else is too evil.
