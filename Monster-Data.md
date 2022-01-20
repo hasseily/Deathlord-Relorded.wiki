@@ -13,6 +13,8 @@ Take a look inside [CPU.h](https://github.com/hasseily/Deathlord-Relorded/blob/m
 
 Of interest are `MEM_ENEMY_COUNT` which tells you how many enemies remain to fight, and `MEM_ENEMY_HP_START` which is the static array of 32 bytes of health, one byte per potential enemy. The way it works is that when you kill an enemy, the array shifts down. The array is always full up to MEM_ENEMY_COUNT, and you never have more than 32 enemies. The game tracks the HP of all of them via this array.
 
+The game does not seem to track magic points for enemies.
+
 ## Monster IDs and map generation
 Another complicated thing is to know which monster we're fighting. There's a main monster list at physical memory 0xC000 (remapped to 0xD000 later). This list is 128 sprites long, each sprite being 16 rows of 2 bytes, for a total of 32 bytes per sprites and 4,906 bytes (0x1000) for the whole list.
 
@@ -38,7 +40,7 @@ We now have a master sprite list that acts as global monster IDs, a list of pote
 Finally, when entering battle, the game puts the index of the instance monster that you're fighting in 0xFC23.
 
 To recap, if you want to know exactly which monster is being battled, you have to do 3 steps:
-* Load up the monster index from FC23
+* Load up the monster index from 0xFC23
 * get the value at this index from the instanced monsters list
 * get the value at that new index from the array of possible monsters in the map (tile list)
 
