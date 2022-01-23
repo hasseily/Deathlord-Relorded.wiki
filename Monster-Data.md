@@ -2,8 +2,11 @@ Check out the monster data in MonsterList.xlsx in the Assets folder. It's an upd
 
 The main monster attribute list starts at 0xD000. Each entry is variable length, because the names are variable length. It ends with the name, and the last char has as usual for Deathlord strings its high bit set. When in battle, you can find a pointer to the start of the attribute list of the monster you're fighting in 0xA4 (low byte) and 0xA5 (high byte).
 
+## HP
+Initial monster HP is random. It uses the 3rd byte in the array. The game calculates initial HP for every monster by summing up a random number between 1 and 7, the number of times of the HP byte. In a way, roll "HP Byte" times a 7-sided die.
+
 ## THAC0
-Monsters have a THAC0 field, which is used for calculating the hit chance of a monster against the party.
+Monsters have a THAC0 field as the 2nd byte in the array, which is used for calculating the hit chance of a monster against the party.
 The THAC0 calculation is `MAX(10, 30 - (AC -THAC0 +1)*5)`, multiplied by 2.5 compared with random (0-255). See the [Random Checks page](https://github.com/hasseily/Deathlord-Relorded/wiki/Logic-for-random-checks) for more info on how the game does this random check.
 
 From the calculation above, the hit rate is minimum 10%, and increases as the monster THAC0 increases, and decreases as the AC of the player char increases. As most enemies in the first continent have THAC0 6 max, there's no point early on in getting AC less than 1. You've reached the minimum of 10% hit chance.
