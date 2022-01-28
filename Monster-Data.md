@@ -37,14 +37,14 @@ Then once the game has a full tileset for the loaded map, and the related list o
 // Overland and towns use a system with 32 max monsters.
 // Dungeons and towers use a totally different system, with 16 max monsters per level,
 // and 4 levels per map. So that's an array of 64 monsters.
-constexpr UINT8  OVERLAND_ARRAY_MONSTER_SIZE = 32;				// Max # of tracked monsters in the level
-constexpr UINT16 OVERLAND_ARRAY_MONSTER_POSITION_X = 0x800;		// Empty slot when FF
-constexpr UINT16 OVERLAND_ARRAY_MONSTER_POSITION_Y = 0x820;		// Empty slot when FF
+constexpr UINT8  OVERLAND_ARRAY_MONSTER_SIZE = 32;		// Max # of tracked monsters in the level
+constexpr UINT16 OVERLAND_ARRAY_MONSTER_POSITION_X = 0x800;	// Empty slot when FF
+constexpr UINT16 OVERLAND_ARRAY_MONSTER_POSITION_Y = 0x820;	// Empty slot when FF
 constexpr UINT16 OVERLAND_ARRAY_MONSTER_ID = 0x840;
 constexpr UINT16 OVERLAND_ARRAY_MONSTER_TILE_ID = 0x860;
-constexpr UINT8  DUNGEON_ARRAY_MONSTER_SIZE = 64;				// Max 16 monsters per dungeon level, 4 levels per map
-constexpr UINT16 DUNGEON_ARRAY_MONSTER_POSITION_X = 0x800;		// Empty slot when FF
-constexpr UINT16 DUNGEON_ARRAY_MONSTER_POSITION_Y = 0x840;		// Empty slot when FF
+constexpr UINT8  DUNGEON_ARRAY_MONSTER_SIZE = 64;		// Max 16 monsters per dungeon level, 4 levels per map
+constexpr UINT16 DUNGEON_ARRAY_MONSTER_POSITION_X = 0x800;	// Empty slot when FF
+constexpr UINT16 DUNGEON_ARRAY_MONSTER_POSITION_Y = 0x840;	// Empty slot when FF
 constexpr UINT16 DUNGEON_ARRAY_MONSTER_ID = 0x8A0;
 constexpr UINT16 DUNGEON_ARRAY_MONSTER_TILE_ID = 0xAC0;
 ```
