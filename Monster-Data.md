@@ -28,7 +28,7 @@ Another complicated thing is to know which monster we're fighting. There's a mai
 Sprite 1 is at 0xC000, sprite 2 is at 0xC020, and so on until 0xCFFF. There are hence 128 unique monster tiles and Ids. This includes the party sprites and NPCs, but it's really big for such a game. The sprite PNGs are in the Assets folder as well. Note that every single sprite is unique. There's no repurposing of sprites or recoloring. Even the snakes are all different. Love this about the game.
 
 So now we have a full sprite list at 0xC000. But when the game loads a map, it loads with it the tileset for the map at 0x4000. The way the tileset is generated is in 2 steps:
-* first, it decides to use either the dungeon or overland tileset, by swapping between 0x4000 and 0xC000. Those are 64 tiles.
+* first, it decides to use either the dungeon or overland tileset, by swapping between 0x4000 and 0xDD00. Those are 64 tiles.
 * second, it appends a unique set of 16 possible monsters for this map at 0x4800, loading them from the master sprite list. It tracks those monster IDs in 0x8EF.
 
 Then once the game has a full tileset for the loaded map, and the related list of monster IDs, it will over time instance monsters in the map. The monster instancing happens in the 0x800 range, as seen in `AutoMap.h`. Here's the relevant info:
