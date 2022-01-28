@@ -15,6 +15,9 @@ In dungeons/towers, each 64x64 map is further divided into 4 quadrants of 32x32.
 There is no seamless moving in dungeons/towers, as every quadrant is bound by walls that can neither be crossed nor seen through. The only way to move from map to map is through stairs, traps, or other teleporters.
 
 ## Tiles
-There are 2 tilesets in the game. One is for the overland, the other for the dungeons. The game swaps between them as necessary as you go through areas.
+There are 2 tilesets in the game. One is for the overland, the other for the dungeons. The game swaps between them as necessary as you go through areas. Note that the dungeon tileset has a some garbage tiles that probably hold game data. I haven't investigated them.
+
+![Overland tileset](https://github.com/hasseily/Deathlord-Relorded/raw/main/Deathlord-Relorded/Assets/Tileset_Overland.png?raw=true)
+![Dungeon Tileset](https://github.com/hasseily/Deathlord-Relorded/blob/main/Deathlord-Relorded/Assets/Tileset_Dungeon.png?raw=true)
 
 The active tileset is at 0x4000. The inactive one is at 0xDD00. Each tileset has 64 tiles (not counting monster tiles). Each tile is 14x16 pixels, which is standard for Apple 2 tile-based games such as Ultima. The reason for the non-square tiles is that every pixel byte on the Apple uses the last bit for color information. Each row of 14 pixels is encoded in 2 bytes, and the tiles are 16 x 2 = 32 bytes each.
