@@ -1,4 +1,4 @@
-Check out the monster data in MonsterList.xlsx in the Assets folder. It's an updated version of Andrew Schultz's excellent work on GameFAQs. Here are all the monsters in the game (original Apple 2 art):
+Check out the monster data in MonsterList.xlsx in the Assets folder. It's an updated version of Andrew Schultz's excellent work on GameFAQs. Here are all the monsters in the game (original Apple 2 art), located at 0xC000:
 
 ![Monster Tileset](https://github.com/hasseily/Deathlord-Relorded/raw/main/Deathlord-Relorded/Assets/Tileset_Monsters.png)
 
