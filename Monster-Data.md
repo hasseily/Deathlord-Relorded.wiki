@@ -1,4 +1,6 @@
-Check out the monster data in MonsterList.xlsx in the Assets folder. It's an updated version of Andrew Schultz's excellent work on GameFAQs.
+Check out the monster data in MonsterList.xlsx in the Assets folder. It's an updated version of Andrew Schultz's excellent work on GameFAQs. Here are all the monsters in the game (original Apple 2 art):
+
+![Monster Tileset](https://github.com/hasseily/Deathlord-Relorded/raw/main/Deathlord-Relorded/Assets/Tileset_Monsters.png)
 
 The main monster attribute list starts at 0xD000. Each entry is variable length, because the names are variable length. It ends with the name, and the last char has as usual for Deathlord strings its high bit set. When in battle, you can find a pointer to the start of the attribute list of the monster you're fighting in 0xA4 (low byte) and 0xA5 (high byte).
 
