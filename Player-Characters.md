@@ -29,6 +29,8 @@ constexpr UINT8 ARRAY_MAX_ATTRIBUTES_BY_RACE[(int)DeathlordRaces::Count][(int)De
 ```
 When you request `C` in the main menu, it loads these tables in memory, at addresses 0x70A0 and 0x70E0 respectively.
 
+See the [logic for random checks page](https://github.com/hasseily/Deathlord-Relorded/wiki/Logic-for-random-checks) as well.
+
 # Attributes
 ## Charisma
 Charisma bonus is recalculated at map change only. It is also pretty much completely useless because it only seems to affect level up prices and possibly negotiations with monsters.
