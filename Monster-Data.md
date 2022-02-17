@@ -18,9 +18,12 @@ Note that internally, the AC starts at 0 and goes up. The game displays it as st
 ## Battle Structure
 Take a look inside [CPU.h](https://github.com/hasseily/Deathlord-Relorded/blob/main/Deathlord-Relorded/Emulator/CPU.h) for a number of monster-related memory areas for the game.
 
-Of interest are `MEM_ENEMY_COUNT` which tells you how many enemies remain to fight, and `MEM_ENEMY_HP_START` which is the static array of 32 bytes of health, one byte per potential enemy. The way it works is that when you kill an enemy, the array shifts down. The array is always full up to MEM_ENEMY_COUNT, and you never have more than 32 enemies. The game tracks the HP of all of them via this array.
+Of interest are `MEM_ENEMY_COUNT` which tells you how many enemies remain to fight, and `MEM_ENEMY_HP_START` which is the static array of 32 bytes of health, one byte per potential enemy. The way it works is that when you kill an enemy, the array shifts down. The array is always full up to `MEM_ENEMY_COUNT`, and you never have more than 32 enemies. The game tracks the HP of all of them via this array.
 
 The game does not seem to track magic points for enemies.
+
+### Monster state
+`MEM_ENEMY_DISABLED_START` is the starting point of an array that tracks the disabled state of all the monsters in the current battle. The array contains either `0` for active, or a number that shows how many more turns the monster should be disabled for. Hence, you can pile up the `sleep` or `paralyze` spells and they'll stack.
 
 ## Monster IDs and map generation
 Another complicated thing is to know which monster we're fighting. There's a main monster list at physical memory 0xC000 (remapped to 0xD000 later). This list is 128 sprites long, each sprite being 16 rows of 2 bytes, for a total of 32 bytes per sprites and 4,906 bytes (0x1000) for the whole list.
