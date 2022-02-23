@@ -24,7 +24,8 @@ This hook triggers at the end of the battle when you gain gold, before the gold 
 This comes straight from @a2_qkumba who very kindly analyzed the merchant assembly routines.
 
 ```
-$5FB0 looks like it determines what's available for purchase.  I think that it returns in X the index of the specific "buy" routine ("how many?" as opposed to "how much?").
+$5FB0 looks like it determines what's available for purchase.
+I think that it returns in X the index of the specific "buy" routine ("how many?" as opposed to "how much?").
 $F317 takes that index and calls the routine.
 $F351 takes the value in $89 (shop type, maybe?) and uses it to call the routine that deals with purchasing. 
 $F3F6 is "purchase food".
