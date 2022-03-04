@@ -25,10 +25,10 @@ The active tileset is at 0x4000. The inactive one is at 0xDD00. Each tileset has
 ## TELEPORTS
 Each 64x64 map in Deathlord can have a maximum of 8 teleports. Dungeons that have 32x32 levels have 4 levels per map. The teleport data for a map is loaded in 5 fixed 8-byte arrays. Each teleport is a unique index. A value of 0xFF in an array means disabled:
 ```
-constexpr UINT16 MAP_TP_FR_X_START = 0xA60;				// Teleport from, X value, start of array (length 8)
-constexpr UINT16 MAP_TP_FR_Y_START = 0xA68;				// Teleport from, Y value, start of array (length 8)
-constexpr UINT16 MAP_TP_TO_X_START = 0xA70;				// Teleport to, X value, start of array (length 8)
-constexpr UINT16 MAP_TP_TO_Y_START = 0xA78;				// Teleport to, Y value, start of array (length 8)
-constexpr UINT16 MAP_TP_TO_LEVEL_START = 0xA58;			        // Teleport to which level? Start of array (length 8)
+constexpr UINT16 MAP_TP_FR_X_START = 0xA60;      // Teleport from, X value, start of array (length 8)
+constexpr UINT16 MAP_TP_FR_Y_START = 0xA68;      // Teleport from, Y value, start of array (length 8)
+constexpr UINT16 MAP_TP_TO_X_START = 0xA70;      // Teleport to, X value, start of array (length 8)
+constexpr UINT16 MAP_TP_TO_Y_START = 0xA78;      // Teleport to, Y value, start of array (length 8)
+constexpr UINT16 MAP_TP_TO_LEVEL_START = 0xA58;	 // Teleport to which level? Start of array (length 8)
 ```
 
