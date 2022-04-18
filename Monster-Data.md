@@ -26,7 +26,7 @@ The game does not seem to track magic points for enemies.
 `MEM_ENEMY_DISABLED_START` is the starting point of an array that tracks the disabled state of all the monsters in the current battle. The array contains either `0` for active, or a number that shows how many more turns the monster should be disabled for. There is no option to stack disabling spells on a monster: when a monster is in a disabled state it will not be affected by any new disabling spell (sleep, paralyze...). And neither will the disabled turn count increase. You have to wait for the monster to be active again for it to be the target of a new disabling spell.
 
 ## Monster IDs and map generation
-Another complicated thing is to know which monster we're fighting. There's a main monster list at physical memory 0xC000 (remapped to 0xD000 later). This list is 128 sprites long, each sprite being 16 rows of 2 bytes, for a total of 32 bytes per sprites and 4,906 bytes (0x1000) for the whole list.
+Another complicated thing is to know which monster we're fighting. There's a main monster list at physical memory 0xC000 (remapped to 0xD000 later). This list is 128 sprites long, each sprite being 16 rows of 2 bytes, for a total of 32 bytes per sprites and 4,096 bytes (0x1000) for the whole list.
 
 Sprite 1 is at 0xC000, sprite 2 is at 0xC020, and so on until 0xCFFF. There are hence 128 unique monster tiles and Ids. This includes the party sprites and NPCs, but it's really big for such a game. The sprite PNGs are in the Assets folder as well. Note that every single sprite is unique. There's no repurposing of sprites or recoloring. Even the snakes are all different. Love this about the game.
 
